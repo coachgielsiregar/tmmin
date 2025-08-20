@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft 365 Training Program - TMMIN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0078d4;
+            --secondary-color: #106ebe;
+            --accent-color: #00bcf2;
+            --text-primary: #323130;
+            --text-secondary: #605e5c;
+            --background-light: #f8f9fa;
+            --border-color: #edebe9;
+            --success-color: #107c10;
+            --warning-color: #ff8c00;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            margin: 2rem auto;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #e0f2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            background: white;
+            border-radius: 20px;
+            margin: 2rem auto;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tabs */
+        .tab-container {
+            margin-bottom: 2rem;
+        }
+
+        .tab-nav {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Session Cards */
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .session-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .session-number {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .session-duration {
+            background: var(--accent-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+
+        .session-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .session-details {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .session-problems {
+            background: rgba(255, 140, 0, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--warning-color);
+            margin: 1rem 0;
+        }
+
+        .session-output {
+            background: rgba(16, 124, 16, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--success-color);
+            margin: 1rem 0;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        /* Tutorial Cards */
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tutorial-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .tutorial-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tutorial-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tutorial-steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .tutorial-steps li {
+            counter-increment: step-counter;
+            margin-bottom: 0.8rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .tutorial-steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--primary-color);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-nav {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .sessions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Microsoft 365 Training - TMMIN</div>
+            <ul class="nav-menu">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#sessions">Sessions</a></li>
+                <li><a href="#tutorials">Tutorials</a></li>
+                <li><a href="#tips">Best Practices</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Program Komprehensif Microsoft 365</h1>
+            <p>Transformasi Digital TMMIN - Dari Manual ke Automated Workflow</p>
+            <div class="cta-buttons">
+                <a href="#sessions" class="btn btn-primary">Mulai Learning</a>
+                <a href="#tutorials" class="btn btn-secondary">Lihat Tutorial</a>
+            </div>
+        </div>
+
+        <main>
+            <div class="tab-container">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="overview">Program Overview</button>
+                    <button class="tab-btn" data-tab="project">Project Details</button>
+                    <button class="tab-btn" data-tab="sessions">6 Sessions</button>
+                    <button class="tab-btn" data-tab="tutorials">Tutorials</button>
+                    <button class="tab-btn" data-tab="tips">Best Practices</button>
+                </div>
+
+                <div id="overview" class="tab-content active">
+                    <h2>Project Details & Team Information</h2>
+                    
+                    <!-- Team Information -->
+                    <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+                        <h3>Tim Project</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1rem;">
+                            <div>
+                                <h4>Client (TMMIN):</h4>
+                                <ul style="list-style: none; margin-top: 0.5rem;">
+                                    <li>• <strong>Juno Abi</strong> - PDC BD Key Person</li>
+                                    <li>• <strong>Heri</strong> - PIC #1</li>
+                                    <li>• <strong>Yogi</strong> - PIC #2</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4>BINAR Team:</h4>
+                                <ul style="list-style: none; margin-top: 0.5rem;">
+                                    <li>• <strong>Han Shela</strong> - Project Manager</li>
+                                    <li>• <strong>Alvandi</strong> - Learning Designer</li>
+                                    <li>• <strong>Bagastha</strong> - Facilitator</li>
+                                    <li>• <strong>Yustinus Agrin</strong> - Performance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Background -->
+                    <div style="background: #f8f9fa; padding: 2rem; border-radius: 12px; border-left: 4px solid var(--primary-color); margin: 2rem 0;">
+                        <h3>Kampanye "New Workstyle" TMMIN</h3>
+                        <p style="margin: 1rem 0;">Diprakarsai oleh tim ISTD TMMIN dengan tujuan membuka kolaborasi yang lancar dan efisien dengan memaksimalkan kekuatan Microsoft 365, serta transformasi cara tim terhubung dan bekerja bersama.</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                            <div style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 3px solid #28a745;">
+                                <h4 style="color: #28a745;">Objektif</h4>
+                                <ul>
+                                    <li>Meningkatkan adopsi penggunaan Microsoft 365</li>
+                                    <li>Meningkatkan kompetensi dalam menggunakan tools Microsoft 365</li>
+                                </ul>
+                            </div>
+                            <div style="background: white; padding: 1.5rem; border-radius: 8px; border-left: 3px solid #007bff;">
+                                <h4 style="color: #007bff;">Hasil yang Diharapkan</h4>
+                                <ul>
+                                    <li>Peningkatan jumlah pengguna dan kompetensi Microsoft 365</li>
+                                    <li>Insight dan rekomendasi untuk memperbaiki adopsi Microsoft 365</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Scope -->
+                    <h3>Ruang Lingkup Project</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                        <div style="background: linear-gradient(135deg, #11998e, #38ef7d); color: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <h4>Durasi</h4>
+                            <p style="font-size: 1.2rem; font-weight: bold;">Agustus - Desember 2025</p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #667db6, #0082c8); color: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <h4>Total Sesi</h4>
+                            <p style="font-size: 1.2rem; font-weight: bold;">6 Sesi Training</p>
+                            <small>3 jam per sesi + 30 menit assessment</small>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #fc4a1a, #f7b733); color: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <h4>Peserta</h4>
+                            <p style="font-size: 1.2rem; font-weight: bold;">Maksimal 30 orang</p>
+                            <small>Target: DH/DDH, DpH, SH, PIC</small>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #8360c3, #2ebf91); color: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <h4>Format</h4>
+                            <p style="font-size: 1.2rem; font-weight: bold;">3 Online + 3 Offline</p>
+                        </div>
+                    </div>
+
+                    <!-- Level Categorization -->
+                    <h3>Kategorisasi Level Microsoft 365</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+                        <div style="background: #e8f4fd; padding: 1.5rem; border-radius: 12px; border-top: 4px solid #007bff;">
+                            <h4 style="color: #007bff;">Level 1: Basic Awareness</h4>
+                            <ul style="margin-top: 1rem;">
+                                <li>Login dan navigasi portal Office 365</li>
+                                <li>Menggunakan Outlook untuk email dan kalender</li>
+                                <li>Membuka dan menyimpan file di OneDrive</li>
+                                <li>Editing dasar di Word, Excel, dan PowerPoint</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: #fff3cd; padding: 1.5rem; border-radius: 12px; border-top: 4px solid #ffc107;">
+                            <h4 style="color: #856404;">Level 2: Functional User</h4>
+                            <ul style="margin-top: 1rem;">
+                                <li>Kolaborasi real-time menggunakan Office apps online</li>
+                                <li>Mengelola folder bersama di OneDrive/SharePoint</li>
+                                <li>Menggunakan Microsoft Teams untuk komunikasi</li>
+                                <li>Mengelola tugas dengan To Do atau Planner</li>
+                                <li>Memahami cloud file versioning dan autosave</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: #d4edda; padding: 1.5rem; border-radius: 12px; border-top: 4px solid #28a745;">
+                            <h4 style="color: #155724;">Level 3: Digital Collaborator</h4>
+                            <ul style="margin-top: 1rem;">
+                                <li>Membuat dan mengelola Teams channels dan SharePoint sites</li>
+                                <li>Otomasi workflow menggunakan Power Automate</li>
+                                <li>Menggunakan Forms untuk survey dan polling</li>
+                                <li>Mengelola permissions di OneDrive/SharePoint</li>
+                                <li>Menjalankan meeting online yang efektif dengan fitur advanced</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Schedule -->
+                    <h3>Jadwal Training (Usulan)</h3>
+                    <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin: 1.5rem 0;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="background: var(--primary-color); color: white;">
+                                <tr>
+                                    <th style="padding: 1rem; text-align: left; border-right: 1px solid rgba(255,255,255,0.2);">Sesi</th>
+                                    <th style="padding: 1rem; text-align: left; border-right: 1px solid rgba(255,255,255,0.2);">Topik</th>
+                                    <th style="padding: 1rem; text-align: left; border-right: 1px solid rgba(255,255,255,0.2);">Metode</th>
+                                    <th style="padding: 1rem; text-align: left;">Tanggal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #e9ecef;">
+                                    <td style="padding: 1rem; font-weight: bold;">1</td>
+                                    <td style="padding: 1rem;">Microsoft 365 Overview & Core Office Apps</td>
+                                    <td style="padding: 1rem;"><span style="background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Online</span></td>
+                                    <td style="padding: 1rem;">Rabu, 3 Sep</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e9ecef;">
+                                    <td style="padding: 1rem; font-weight: bold;">2</td>
+                                    <td style="padding: 1rem;">Collaborative Editing in Office Apps</td>
+                                    <td style="padding: 1rem;"><span style="background: #f3e5f5; color: #7b1fa2; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Offline</span></td>
+                                    <td style="padding: 1rem;">Rabu, 17 Sep</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e9ecef;">
+                                    <td style="padding: 1rem; font-weight: bold;">3</td>
+                                    <td style="padding: 1rem;">OneDrive File Management</td>
+                                    <td style="padding: 1rem;"><span style="background: #f3e5f5; color: #7b1fa2; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Offline</span></td>
+                                    <td style="padding: 1rem;">Rabu, 1 Okt</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e9ecef;">
+                                    <td style="padding: 1rem; font-weight: bold;">4</td>
+                                    <td style="padding: 1rem;">Collaborative in Teams</td>
+                                    <td style="padding: 1rem;"><span style="background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Online</span></td>
+                                    <td style="padding: 1rem;">Rabu, 15 Okt</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e9ecef;">
+                                    <td style="padding: 1rem; font-weight: bold;">5</td>
+                                    <td style="padding: 1rem;">Organizing Work with Outlook and Tasks</td>
+                                    <td style="padding: 1rem;"><span style="background: #f3e5f5; color: #7b1fa2; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Offline</span></td>
+                                    <td style="padding: 1rem;">Rabu, 29 Okt</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 1rem; font-weight: bold;">6</td>
+                                    <td style="padding: 1rem;">Collecting Data and Automating Work</td>
+                                    <td style="padding: 1rem;"><span style="background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Online</span></td>
+                                    <td style="padding: 1rem;">Rabu, 12 Nov</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Assessment & Evaluation -->
+                    <h3>Assessment & Evaluasi</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+                        <div style="background: #fff8e1; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #ff9800;">
+                            <h4 style="color: #e65100;">Metode Assessment</h4>
+                            <ul style="margin-top: 1rem;">
+                                <li>Survey</li>
+                                <li>Focus Group Discussion</li>
+                                <li>Assessment to Tenant</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: #e8f5e8; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #4caf50;">
+                            <h4 style="color: #2e7d32;">Area Evaluasi</h4>
+                            <ul style="margin-top: 1rem;">
+                                <li><strong>Usage & Adoption:</strong> Aktifitas penggunaan Teams, Outlook, OneDrive</li>
+                                <li><strong>Feature Utilization:</strong> Penggunaan fitur advanced</li>
+                                <li><strong>User Readiness:</strong> Kemampuan menggunakan tools</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #2196f3;">
+                            <h4 style="color: #1565c0;">Output Assessment</h4>
+                            <ul style="margin-top: 1rem;">
+                                <li>Adoption score</li>
+                                <li>Rekomendasi per workload</li>
+                                <li>Roadmap peningkatan usage</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Daily Rundown -->
+                    <h3>Rundown Per Sesi</h3>
+                    <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 12px; margin: 1.5rem 0;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div style="text-align: center; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">5 min</div>
+                                <div>Pre-Test</div>
+                                <small>08:00 - 08:05</small>
+                            </div>
+                            <div style="text-align: center; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">180 min</div>
+                                <div>Training</div>
+                                <small>08:05 - 11:05</small>
+                            </div>
+                            <div style="text-align: center; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">5 min</div>
+                                <div>Post-Test</div>
+                                <small>11:05 - 11:10</small>
+                            </div>
+                            <div style="text-align: center; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">15 min</div>
+                                <div>Survey & FGD</div>
+                                <small>11:10 - 11:30</small>
+                            </div>
+                            <div style="text-align: center; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem;">15 min</div>
+                                <div>Assessment</div>
+                                <small>11:30 - 11:45</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pain Points Analysis -->
+                    <h3>Analisis Pain Points TMMIN</h3>
+                    <div style="background: #fff5f5; padding: 2rem; border-radius: 12px; border: 1px solid #fed7d7; margin: 1.5rem 0;">
+                        <h4 style="color: #c53030;">Tantangan yang Teridentifikasi:</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 3px solid #e53e3e;">
+                                <strong>Document Sharing Manual:</strong> Masih sharing document manual, belum automated save
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 3px solid #e53e3e;">
+                                <strong>Kurangnya Awareness:</strong> Orang-orang tidak tahu secanggih apa MS Office 365
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 3px solid #e53e3e;">
+                                <strong>Data Tersilo:</strong> Data masih di personal, susah centralized ketika orang keluar
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 8px; border-left: 3px solid #e53e3e;">
+                                <strong>Manual Process:</strong> Belum automated saat membuat outlook dengan undangan
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    <h2>Program Komprehensif 6 Sesi Microsoft 365</h2>
+                    <p style="font-size: 1.1rem; margin-bottom: 2rem; color: var(--text-secondary);">
+                        Program pelatihan dirancang khusus untuk mengatasi tantangan digitalisasi di TMMIN - 
+                        dari sharing dokumen manual hingga workflow otomatis yang efisien.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1.5rem; border-radius: 12px;">
+                            <h3>Masalah yang Diatasi</h3>
+                            <ul style="margin-top: 1rem; list-style: none;">
+                                <li>• Sharing dokumen manual</li>
+                                <li>• Data tersimpan di personal</li>
+                                <li>• Belum automated workflows</li>
+                                <li>• Meeting invitation manual</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: linear-gradient(135deg, #11998e, #38ef7d); color: white; padding: 1.5rem; border-radius: 12px;">
+                            <h3>Solusi yang Diberikan</h3>
+                            <ul style="margin-top: 1rem; list-style: none;">
+                                <li>• Kolaborasi real-time</li>
+                                <li>• Penyimpanan terpusat</li>
+                                <li>• Workflow otomatis</li>
+                                <li>• Integrated productivity</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: linear-gradient(135deg, #667db6, #0082c8); color: white; padding: 1.5rem; border-radius: 12px;">
+                            <h3>Tools yang Dipelajari</h3>
+                            <ul style="margin-top: 1rem; list-style: none;">
+                                <li>• Word, Excel, PowerPoint</li>
+                                <li>• OneDrive & SharePoint</li>
+                                <li>• Teams & Outlook</li>
+                                <li>• Forms & Power Automate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sessions" class="tab-content">
+                    <h2>6 Sessions Pembelajaran</h2>
+                    <div class="sessions-grid">
+                        <div class="session-card" data-session="1">
+                            <div class="session-header">
+                                <div class="session-number">Sesi 1</div>
+                                <div class="session-duration">3 Jam | Online</div>
+                            </div>
+                            <h3 class="session-title">Pengenalan Microsoft 365 & Aplikasi Inti Office</h3>
+                            <div class="session-details">Level: 1 & 2</div>
+                            <div class="session-problems">
+                                <strong>Masalah:</strong> "Penggunaan masih sharing documents manual, belum automated save. Orang-orang ga tau bisa secanggih apa sih MS Office 365"
+                            </div>
+                            <div class="session-output">
+                                <strong>Output:</strong> Peserta dapat bekerja efisien dengan dokumen Word, Excel, dan PowerPoint serta memahami cara penyimpanan otomatis melalui integrasi cloud Microsoft 365.
+                            </div>
+                        </div>
+
+                        <div class="session-card" data-session="2">
+                            <div class="session-header">
+                                <div class="session-number">Sesi 2</div>
+                                <div class="session-duration">3 Jam | Offline</div>
+                            </div>
+                            <h3 class="session-title">Editing Kolaboratif di Aplikasi Office</h3>
+                            <div class="session-details">Level: 3</div>
+                            <div class="session-problems">
+                                <strong>Masalah:</strong> Fitur kolaborasi advanced belum dimanfaatkan secara efektif
+                            </div>
+                            <div class="session-output">
+                                <strong>Output:</strong> Peserta dapat berbagi dan edit dokumen secara live dengan kolega, bertukar feedback dengan jelas, dan mengelola perubahan dengan percaya diri.
+                            </div>
+                        </div>
+
+                        <div class="session-card" data-session="3">
+                            <div class="session-header">
+                                <div class="session-number">Sesi 3</div>
+                                <div class="session-duration">3 Jam | Offline</div>
+                            </div>
+                            <h3 class="session-title">Manajemen File OneDrive</h3>
+                            <div class="session-details">Level: 1, 2 & 3</div>
+                            <div class="session-problems">
+                                <strong>Masalah:</strong> "Saat ini data masih di personal. Saat orang mau keluar, banyak data yang nyangkut. Gimana bisa di centralized"
+                            </div>
+                            <div class="session-output">
+                                <strong>Output:</strong> Peserta dapat menyimpan dan sync file dengan lancar, mengelola folder bersama secara efektif, dan mengontrol permission akses dalam OneDrive dan SharePoint.
+                            </div>
+                        </div>
+
+                        <div class="session-card" data-session="4">
+                            <div class="session-header">
+                                <div class="session-number">Sesi 4</div>
+                                <div class="session-duration">3 Jam | Online</div>
+                            </div>
+                            <h3 class="session-title">Kolaborasi di Teams</h3>
+                            <div class="session-details">Level: 2 & 3</div>
+                            <div class="session-problems">
+                                <strong>Fokus:</strong> Mengoptimalkan komunikasi dan kolaborasi tim
+                            </div>
+                            <div class="session-output">
+                                <strong>Output:</strong> Peserta dapat navigasi Teams untuk chat dan file sharing, mengorganisir channels dan sites, serta menjalankan online meeting yang engaging.
+                            </div>
+                        </div>
+
+                        <div class="session-card" data-session="5">
+                            <div class="session-header">
+                                <div class="session-number">Sesi 5</div>
+                                <div class="session-duration">3 Jam | Offline</div>
+                            </div>
+                            <h3 class="session-title">Mengorganisir Pekerjaan dengan Outlook dan Tasks</h3>
+                            <div class="session-details">Level: 1 & 2</div>
+                            <div class="session-problems">
+                                <strong>Masalah:</strong> "Belum automated saat bikin outlook yang sudah berisi undangan"
+                            </div>
+                            <div class="session-output">
+                                <strong>Output:</strong> Peserta dapat mengelola email dan jadwal secara efisien, mengorganisir dan memprioritaskan tugas menggunakan Microsoft To Do atau Planner.
+                            </div>
+                        </div>
+
+                        <div class="session-card" data-session="6">
+                            <div class="session-header">
+                                <div class="session-number">Sesi 6</div>
+                                <div class="session-duration">3 Jam | Online</div>
+                            </div>
+                            <h3 class="session-title">Mengumpulkan Data dan Mengotomatisasi Pekerjaan</h3>
+                            <div class="session-details">Level: 3</div>
+                            <div class="session-problems">
+                                <strong>Fokus:</strong> Otomasi workflow dan pengumpulan data
+                            </div>
+                            <div class="session-output">
+                                <strong>Output:</strong> Peserta dapat mendesain survey atau polls yang efektif, menganalisis feedback, membuat simple automation flows, dan merampingkan proses tim.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tutorials" class="tab-content">
+                    <h2>Handbook Tutorial Penggunaan Tools</h2>
+                    <div class="tutorial-grid">
+                        <div class="tutorial-card">
+                            <div class="tutorial-title">
+                                <span>📝</span> Word - Collaborative Editing
+                            </div>
+                            <ol class="tutorial-steps">
+                                <li>Buka dokumen Word di OneDrive</li>
+                                <li>Pastikan toggle "AutoSave" di pojok kiri atas dalam posisi ON</li>
+                                <li>Klik tombol "Share" di pojok kanan atas</li>
+                                <li>Masukkan email kolega atau buat sharing link</li>
+                                <li>Set permission: "Can edit" untuk kolaborasi penuh</li>
+                            </ol>
+                        </div>
+
+                        <div class="tutorial-card">
+                            <div class="tutorial-title">
+                                <span>📊</span> Excel - Data Collaboration
+                            </div>
+                            <ol class="tutorial-steps">
+                                <li>Simpan file Excel ke OneDrive atau SharePoint</li>
+                                <li>Share file dengan kolega (Can edit permission)</li>
+                                <li>Buka file bersamaan dengan kolega</li>
+                                <li>Lihat kursor orang lain dengan warna berbeda</li>
+                                <li>Gunakan comments untuk diskusi pada cell tertentu</li>
+                            </ol>
+                        </div>
+
+                        <div class="tutorial-card">
+                            <div class="tutorial-title">
+                                <span>☁️</span> OneDrive - File Management
+                            </div>
+                            <ol class="tutorial-steps">
+                                <li>Download OneDrive dari Microsoft website</li>
+                                <li>Login dengan akun Microsoft 365 TMMIN</li>
+                                <li>Pilih folder untuk sync atau gunakan "Files On-Demand"</li>
+                                <li>Klik kanan file/folder → "Share" untuk berbagi</li>
+                                <li>Set permission dan expiration date</li>
+                            </ol>
+                        </div>
+
+                        <div class="tutorial-card">
+                            <div class="tutorial-title">
+                                <span>💬</span> Teams - Communication Hub
+                            </div>
+                            <ol class="tutorial-steps">
+                                <li>Klik "Teams" di sidebar kiri</li>
+                                <li>"Create team" → Pilih template atau "From scratch"</li>
+                                <li>Beri nama tim dan deskripsi, add members</li>
+                                <li>Dalam team, klik "Add channel" untuk topik spesifik</li>
+                                <li>Schedule meeting dari calendar untuk kolaborasi</li>
+                            </ol>
+                        </div>
+
+                        <div class="tutorial-card">
+                            <div class="tutorial-title">
+                                <span>📧</span> Outlook - Email Automation
+                            </div>
+                            <ol class="tutorial-steps">
+                                <li>File → "Manage Rules & Alerts"</li>
+                                <li>"New Rule" → Set conditions dan actions</li>
+                                <li>Buat template email untuk respons umum</li>
+                                <li>Setup automatic replies dan out-of-office</li>
+                                <li>Gunakan calendar sharing untuk koordinasi</li>
+                            </ol>
+                        </div>
+
+                        <div class="tutorial-card">
+                            <div class="tutorial-title">
+                                <span>✅</span> Microsoft To Do - Task Management
+                            </div>
+                            <ol class="tutorial-steps">
+                                <li>Di Outlook, drag email ke "To Do" sidebar</li>
+                                <li>Buat "New list" dan share dengan tim</li>
+                                <li>Gunakan "My Day" untuk planning harian</li>
+                                <li>Set priority dan due date untuk setiap task</li>
+                                <li>Integrasikan dengan Teams untuk kolaborasi</li>
+                            </ol>
+                        </div>
+
+                        <div class="tutorial-card">
+                            <div class="tutorial-title">
+                                <span>📋</span> Microsoft Forms - Data Collection
+                            </div>
+                            <ol class="tutorial-steps">
+                                <li>Buka forms.microsoft.com</li>
+                                <li>"New Form" → tambahkan pertanyaan</li>
+                                <li>Setup branching dengan conditional logic</li>
+                                <li>Apply branding dan preview form</li>
+                                <li>Analyze responses dan export ke Excel</li>
+                            </ol>
+                        </div>
+
+                        <div class="tutorial-card">
+                            <div class="tutorial-title">
+                                <span>⚡</span> Power Automate - Workflow Automation
+                            </div>
+                            <ol class="tutorial-steps">
+                                <li>Buka flow.microsoft.com</li>
+                                <li>"Create" → "Automated cloud flow"</li>
+                                <li>Pilih trigger (contoh: email arrives)</li>
+                                <li>Add action (contoh: create task)</li>
+                                <li>Configure parameters dan test flow</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tips" class="tab-content">
+                    <h2>Tips & Best Practices TMMIN</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 12px;">
+                            <h3>📧 Email Management</h3>
+                            <ul style="margin-top: 1rem; list-style: none;">
+                                <li>• Gunakan konvensi subject: [URGENT], [FYI], [ACTION REQUIRED]</li>
+                                <li>• Set automatic replies saat meeting atau OOO</li>
+                                <li>• Unsubscribe dari mailing list yang tidak relevan</li>
+                                <li>• Use BCC untuk mass email untuk privacy</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #11998e, #38ef7d); color: white; padding: 2rem; border-radius: 12px;">
+                            <h3>📁 File Organization</h3>
+                            <ul style="margin-top: 1rem; list-style: none;">
+                                <li>• Struktur folder: /Departemen/Tahun/Project/</li>
+                                <li>• Naming convention: YYYY-MM-DD_DocumentName_v1.0</li>
+                                <li>• Selalu gunakan OneDrive untuk file kerja</li>
+                                <li>• Set retention policy untuk file lama</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #667db6, #0082c8); color: white; padding: 2rem; border-radius: 12px;">
+                            <h3>🎯 Meeting Efficiency</h3>
+                            <ul style="margin-top: 1rem; list-style: none;">
+                                <li>• Selalu ada agenda sebelum meeting</li>
+                                <li>• Record meeting penting untuk absentees</li>
+                                <li>• Use polls untuk quick decisions</li>
+                                <li>• Follow up dengan action items dalam 24 jam</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #fc4a1a, #f7b733); color: white; padding: 2rem; border-radius: 12px;">
+                            <h3>🔒 Security Best Practices</h3>
+                            <ul style="margin-top: 1rem; list-style: none;">
+                                <li>• Jangan share password via email</li>
+                                <li>• Use expiration dates untuk external links</li>
+                                <li>• Regular review shared file permissions</li>
+                                <li>• Report suspicious emails ke IT immediately</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Session Details -->
+    <div id="sessionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Session Details</h2>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Session card modal functionality
+        const sessionData = {
+            1: {
+                title: "Sesi 1: Pengenalan Microsoft 365 & Aplikasi Inti Office",
+                content: `
+                    <h3>Durasi: 3 Jam | Metode: Online | Level: 1 & 2</h3>
+                    <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #ffc107;">
+                        <strong>Masalah yang Diatasi:</strong> "Penggunaan masih sharing documents manual, belum automated save. Orang-orang ga tau bisa secanggih apa sih MS Office 365"
+                    </div>
+                    <div style="background: #d1edff; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #0078d4;">
+                        <strong>Tujuan:</strong> Memperkenalkan cara kerja Word, Excel, dan PowerPoint dalam Microsoft 365 untuk mendukung pekerjaan harian yang lebih cerdas.
+                    </div>
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #28a745;">
+                        <strong>Output:</strong> Peserta dapat bekerja efisien dengan dokumen Word, Excel, dan PowerPoint serta memahami cara penyimpanan otomatis melalui integrasi cloud Microsoft 365.
+                    </div>
+                    
+                    <h4>Susunan Sesi:</h4>
+                    <ul>
+                        <li><strong>Pembukaan (30 menit)</strong> - Selamat datang, pre-test, penilaian kondisi saat ini</li>
+                        <li><strong>Modul 1A: Gambaran Ekosistem Microsoft 365 (45 menit)</strong>
+                            <ul>
+                                <li>Apa itu Microsoft 365?</li>
+                                <li>Gambaran aplikasi inti (Word, Excel, PowerPoint, OneDrive, Teams, Outlook)</li>
+                                <li>Manfaat integrasi</li>
+                            </ul>
+                        </li>
+                        <li><strong>Modul 1B: Aplikasi Office Inti - Praktek Langsung (75 menit)</strong>
+                            <ul>
+                                <li>Word Dasar - Template Notulen Rapat TMMIN</li>
+                                <li>Excel Dasar - Dashboard Data Produksi TMMIN</li>
+                                <li>PowerPoint Dasar - Presentasi New Workstyle TMMIN</li>
+                            </ul>
+                        </li>
+                        <li><strong>Modul 1C: AutoSave dan Integrasi Cloud (30 menit)</strong></li>
+                        <li><strong>Penutup & Assessment (15 menit)</strong></li>
+                    </ul>
+                    
+                    <h4>Tugas untuk Sesi Berikutnya:</h4>
+                    <ul>
+                        <li>Praktek membuat dan menyimpan minimal 3 dokumen menggunakan AutoSave</li>
+                        <li>Eksplorasi riwayat versi pada dokumen bersama</li>
+                        <li>Siapkan daftar tantangan kolaborasi saat ini di departemen Anda</li>
+                    </ul>
+                `
+            },
+            2: {
+                title: "Sesi 2: Editing Kolaboratif di Aplikasi Office",
+                content: `
+                    <h3>Durasi: 3 Jam | Metode: Offline | Level: 3</h3>
+                    <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #ffc107;">
+                        <strong>Masalah yang Diatasi:</strong> Fitur kolaborasi advanced belum dimanfaatkan secara efektif
+                    </div>
+                    <div style="background: #d1edff; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #0078d4;">
+                        <strong>Tujuan:</strong> Membantu peserta berkolaborasi lebih efektif di Word, Excel, dan PowerPoint menggunakan fitur sharing dan review Microsoft 365.
+                    </div>
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #28a745;">
+                        <strong>Output:</strong> Peserta dapat berbagi dan edit dokumen secara live dengan kolega, bertukar feedback dengan jelas, dan mengelola perubahan dengan percaya diri.
+                    </div>
+                    
+                    <h4>Susunan Sesi:</h4>
+                    <ul>
+                        <li><strong>Pembukaan & Review (30 menit)</strong></li>
+                        <li><strong>Modul 2A: Sharing Advanced dan Permissions (45 menit)</strong></li>
+                        <li><strong>Modul 2B: Fitur Kolaborasi Real-Time (60 menit)</strong>
+                            <ul>
+                                <li>Co-Authoring di Word - Review Dokumen Kebijakan TMMIN</li>
+                                <li>Co-Authoring di Excel - Sheet Perencanaan Budget TMMIN</li>
+                                <li>Co-Authoring di PowerPoint - Deck Review Kuartalan TMMIN</li>
+                            </ul>
+                        </li>
+                        <li><strong>Modul 2C: Tools Review dan Feedback Advanced (45 menit)</strong></li>
+                        <li><strong>Modul 2D: Workflow Kolaborasi Spesifik TMMIN (30 menit)</strong></li>
+                    </ul>
+                `
+            },
+            3: {
+                title: "Sesi 3: Manajemen File OneDrive",
+                content: `
+                    <h3>Durasi: 3 Jam | Metode: Offline | Level: 1, 2 & 3</h3>
+                    <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #ffc107;">
+                        <strong>Masalah yang Diatasi:</strong> "Saat ini data masih di personal. Saat orang mau keluar, banyak data yang nyangkut. Gimana bisa di centralized"
+                    </div>
+                    <div style="background: #d1edff; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #0078d4;">
+                        <strong>Tujuan:</strong> Membekali peserta untuk menggunakan OneDrive secara efisien untuk penyimpanan file, sharing, dan manajemen permission.
+                    </div>
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #28a745;">
+                        <strong>Output:</strong> Peserta dapat menyimpan dan sync file dengan lancar, mengelola folder bersama secara efektif, dan mengontrol permission akses dalam OneDrive dan SharePoint dengan percaya diri.
+                    </div>
+                    
+                    <h4>Fokus Utama:</h4>
+                    <ul>
+                        <li><strong>Migrasi Personal ke Centralized</strong> - Rencana Sentralisasi Data TMMIN</li>
+                        <li><strong>Shared Folders dan Libraries</strong> - Workspace Bersama Departemen TMMIN</li>
+                        <li><strong>Data Governance</strong> - Mengatasi masalah "Data Nyangkut Saat Karyawan Keluar"</li>
+                        <li><strong>Integrasi dengan SharePoint</strong> - Team sites dan document libraries</li>
+                    </ul>
+                `
+            },
+            4: {
+                title: "Sesi 4: Kolaborasi di Teams",
+                content: `
+                    <h3>Durasi: 3 Jam | Metode: Online | Level: 2 & 3</h3>
+                    <div style="background: #d1edff; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #0078d4;">
+                        <strong>Tujuan:</strong> Memungkinkan peserta menggunakan tools Teams untuk komunikasi, kolaborasi, dan manajemen meeting yang efisien.
+                    </div>
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #28a745;">
+                        <strong>Output:</strong> Peserta dapat navigasi Teams untuk chat dan file sharing, mengorganisir channels dan sites, serta menjalankan online meeting yang engaging dengan fitur kolaboratif.
+                    </div>
+                    
+                    <h4>Modul Utama:</h4>
+                    <ul>
+                        <li><strong>Arsitektur dan Navigasi Teams</strong> - Setup struktur departemen</li>
+                        <li><strong>Keunggulan Komunikasi</strong> - Chat, channels, dan file collaboration</li>
+                        <li><strong>Manajemen Meeting Advanced</strong> - Interactive meetings dengan polls dan breakouts</li>
+                        <li><strong>Integrasi dengan Tools Lain</strong> - Planner, Forms, Power BI</li>
+                    </ul>
+                `
+            },
+            5: {
+                title: "Sesi 5: Mengorganisir Pekerjaan dengan Outlook dan Tasks",
+                content: `
+                    <h3>Durasi: 3 Jam | Metode: Offline | Level: 1 & 2</h3>
+                    <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #ffc107;">
+                        <strong>Masalah yang Diatasi:</strong> "Belum automated saat bikin outlook yang sudah berisi undangan"
+                    </div>
+                    <div style="background: #d1edff; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #0078d4;">
+                        <strong>Tujuan:</strong> Membantu peserta merampingkan komunikasi harian dan manajemen tugas menggunakan Outlook dan Microsoft To Do/Planner.
+                    </div>
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #28a745;">
+                        <strong>Output:</strong> Peserta dapat mengelola email dan jadwal secara efisien, mengorganisir dan memprioritaskan tugas menggunakan Microsoft To Do atau Planner, meningkatkan produktivitas personal.
+                    </div>
+                    
+                    <h4>Fokus Otomasi:</h4>
+                    <ul>
+                        <li><strong>Template Meeting Otomatis</strong> - Meeting standar dengan agenda pre-filled</li>
+                        <li><strong>Email Rules dan Automation</strong> - Sorting dan response otomatis</li>
+                        <li><strong>Task Management Integration</strong> - Email to task, calendar blocking</li>
+                        <li><strong>Planner untuk Project Management</strong> - Visual boards dan progress tracking</li>
+                    </ul>
+                `
+            },
+            6: {
+                title: "Sesi 6: Mengumpulkan Data dan Mengotomatisasi Pekerjaan",
+                content: `
+                    <h3>Durasi: 3 Jam | Metode: Online | Level: 3</h3>
+                    <div style="background: #d1edff; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #0078d4;">
+                        <strong>Tujuan:</strong> Memungkinkan peserta mengumpulkan actionable insights dengan Forms dan mengotomatisasi tugas rutin menggunakan Power Automate.
+                    </div>
+                    <div style="background: #d4edda; padding: 1rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #28a745;">
+                        <strong>Output:</strong> Peserta dapat mendesain survey atau polls yang efektif, menganalisis feedback, membuat simple automation flows, dan merampingkan proses tim.
+                    </div>
+                    
+                    <h4>Advanced Automation:</h4>
+                    <ul>
+                        <li><strong>Microsoft Forms Mastery</strong> - Survey design, conditional logic, data analysis</li>
+                        <li><strong>Power Automate Fundamentals</strong> - Simple flows, triggers, actions</li>
+                        <li><strong>End-to-End Workflows</strong> - Forms → Power Automate → Teams → Planner</li>
+                        <li><strong>Strategi Otomasi TMMIN</strong> - Governance, roadmap, scaling</li>
+                    </ul>
+                    
+                    <h4>Tugas Akhir Program:</h4>
+                    <ul>
+                        <li>Implementasikan minimal 3 otomasi dalam pekerjaan harian</li>
+                        <li>Dokumentasikan hasil dan manfaat yang didapat</li>
+                        <li>Siapkan sharing session untuk tim tentang Microsoft 365 best practices</li>
+                    </ul>
+                `
+            }
+        };
+
+        // Session card click handlers
+        document.querySelectorAll('.session-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const sessionNum = card.getAttribute('data-session');
+                const modal = document.getElementById('sessionModal');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalBody = document.getElementById('modalBody');
+                
+                if (sessionData[sessionNum]) {
+                    modalTitle.textContent = sessionData[sessionNum].title;
+                    modalBody.innerHTML = sessionData[sessionNum].content;
+                    modal.style.display = 'block';
+                }
+            });
+        });
+
+        // Modal close functionality
+        document.querySelector('.close').addEventListener('click', () => {
+            document.getElementById('sessionModal').style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const modal = document.getElementById('sessionModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all session cards and tutorial cards
+        document.querySelectorAll('.session-card, .tutorial-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
